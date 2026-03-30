@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.29)
+project(hotwords)
+
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if (MINGW)
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -static-libgcc -static-libstdc++ -static")
+endif()
+if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -std=c++11")
+elseif (CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /W4")
+endif()
+
+add_executable(hotwords main.cpp)
+include_directories(${PROJECT_SOURCE_DIR}/cppjieba)
+set(EXECUTABLE_OUTPUT_PATH ${PROJECT_SOURCE_DIR})
